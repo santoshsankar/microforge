@@ -9,8 +9,8 @@ if (!gameServiceUrl) {
 }
 
 function buildGamePayload(text: string, user: string) {
-  // TODO: Confirm exact /command payload contract in GAME service.
-  return { command: text, user };
+  // Confirmed /command contract: payload must be { userId, text }.
+  return { userId: user, text };
 }
 
 function extractReply(payload: unknown): string {
